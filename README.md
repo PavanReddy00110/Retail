@@ -186,4 +186,3 @@ retail_dwh/
 <div align="center">
   <sub>Built for the <b>HCL Hackathon (Day 01)</b> • Data Engineering & Analytics Track</sub>
 </div>
-````[cite: 3]
