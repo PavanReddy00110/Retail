@@ -11,7 +11,7 @@ eng = create_engine(DB_URL)
 Q = lambda s: pd.read_sql(text(s), eng)
 kpi = Q("SELECT SUM(net_sales) revenue, COUNT(DISTINCT transaction_id) txns, SUM(quantity) units FROM Fact_Sales").iloc[0]
 monthly = Q("SELECT d.yyyy_mm AS month, ROUND(SUM(f.net_sales),2) AS revenue FROM Fact_Sales f JOIN Dim_Date d ON d.date_key=f.date_key GROUP BY d.yyyy_mm ORDER BY d.yyyy_mm")
-top_prod = Q("SELECT p.product_name AS product, SUM(f.quantity) AS units FROM Fact_Sales f JOIN Dim_Product p ON p.product_key=f.product_key GROUP BY p.product_name ORDER BY units DESC LIMIT 10")
+top_prod = Q("SELECT p.product_name AS product, SUM(f.quantity) AS units FROM Fact_Sales f JOIN Dim_Product p ON p.product_key=f.product_key GROUP BY p.product_name ORDER BY units DESC, product LIMIT 10")
 stores = Q("SELECT s.store_name AS store, ROUND(SUM(f.net_sales),2) AS revenue FROM Fact_Sales f JOIN Dim_Store s ON s.store_key=f.store_key GROUP BY s.store_name ORDER BY revenue DESC")
 cats = Q("SELECT p.category, ROUND(SUM(f.net_sales),2) AS revenue FROM Fact_Sales f JOIN Dim_Product p ON p.product_key=f.product_key GROUP BY p.category ORDER BY revenue DESC")
 custs = Q("SELECT c.customer_name AS customer, ROUND(SUM(f.net_sales),2) AS purchase FROM Fact_Sales f JOIN Dim_Customer c ON c.customer_key=f.customer_key GROUP BY c.customer_id, c.customer_name ORDER BY purchase DESC LIMIT 5")
